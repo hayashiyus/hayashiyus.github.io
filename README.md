@@ -3,6 +3,8 @@
 Reviewed static research blog, published with GitHub Pages from `main` at `/`.
 
 - [All articles / 記事一覧](https://hayashiyus.github.io/blog/)
+- [The answer was already in hand — English](https://hayashiyus.github.io/blog/hugging-face-incident/en/) · [日本語版](https://hayashiyus.github.io/blog/hugging-face-incident/ja/)
+- [Dialogue rewrites the reward — English](https://hayashiyus.github.io/blog/dialogue-rewrites-the-reward/en/) · [日本語版](https://hayashiyus.github.io/blog/dialogue-rewrites-the-reward/ja/)
 - [What Did the Model Preserve? — English research proposal](https://hayashiyus.github.io/blog/codebook-ontology/en/)
 - [English article](https://hayashiyus.github.io/blog/weight-space-geometry/en/)
 - [日本語版](https://hayashiyus.github.io/blog/weight-space-geometry/ja/)
@@ -22,6 +24,10 @@ pages, connection scripts, credentials and server-specific information are exclu
 ## Codebook / ontology article
 
 `blog/codebook-ontology/en/` contains the reviewed 12 November 2026 English article, watercolor animation, figures, local KaTeX runtime/fonts, source Markdown, and finite/algebra verification scripts. The VAE theorem, separate finite construction, and proposed (unperformed) open-weight LLM experiments are distinguished throughout. `blog/codebook-ontology/publication.json` records release hashes.
+
+## Reward articles (Japanese originals with English editions)
+
+`blog/dialogue-rewrites-the-reward/` and `blog/hugging-face-incident/` each hold a Japanese original (`ja/`) and its English edition (`en/`), dated 24 November 2026 and published here on 25 November 2026. Each language folder is self-contained: the page, its stylesheets, the script for the interactive figures, the local KaTeX stylesheet and fonts, and the cover media. `dialogue-rewrites-the-reward/*/research/claude-numbers.json` is the numerical record cited in that article. The pages are staged from the source builds by a script that changes only the language switch, the links between the two articles, and the links to material not published here (earlier versions, supplements, bundled drafts), which are removed and marked "(未公開)" / "(unpublished)". `blog/<slug>/publication.json` records the source build hashes and the file hashes.
 
 ## Blog URLs and future articles
 
