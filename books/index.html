@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>算術的テンソル幾何とファインマン図｜講義ノート · Yusuke Hayashi</title>
+  <meta name="description" content="ファインマン図の一本の線に「長さ」を与えたら？　四点関数とエンタングルメントから，OpenAIが発表した算術的テンソル幾何の二誤差評価までをたどる全28頁の図解講義ノート。">
+  <link rel="canonical" href="https://hayashiyus.github.io/books/">
+  <link rel="icon" href="data:,">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="算術的テンソル幾何とファインマン図">
+  <meta property="og:description" content="ファインマン図の一本の線に「長さ」を与えたら？　四点関数とエンタングルメントから数論へ。図解と演習でたどる全28頁の講義ノート。">
+  <meta property="og:url" content="https://hayashiyus.github.io/books/">
+  <meta property="og:image" content="https://hayashiyus.github.io/books/atg-feynman.png">
+  <meta property="og:image:width" content="1129">
+  <meta property="og:image:height" content="1596">
+  <meta property="og:image:alt" content="四本の外脚と，マゼンタに光る二頂点と内線を描いた講義ノートの表紙">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root { color-scheme:light; background:#fdfbf8; color:#20374d;
+      font:17px/1.9 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
+      --rule:#dadbd5; --muted:#566879; --blue:#255c78; }
+    * { box-sizing:border-box }
+    body { margin:0 auto; max-width:1190px; padding:0 clamp(20px,5vw,64px) }
+    a { color:var(--blue); text-underline-offset:.23em; text-decoration-thickness:1px }
+    a:hover { color:#131e32 }
+    a:focus-visible { outline:3px solid #166786; outline-offset:5px }
+    nav,footer,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem }
+    nav,footer { font-size:.85rem; justify-content:space-between; padding:1.25rem 0; color:var(--muted) }
+    nav { border-bottom:1px solid var(--rule) }
+    nav a { text-decoration:none }
+    nav a:hover { text-decoration:underline }
+    .name { color:#20374d; font:1.23rem Georgia,serif; letter-spacing:.015em }
+    .section { margin-right:auto; letter-spacing:.09em }
+    article { display:grid; grid-template-columns:35% minmax(0,1fr); align-items:start;
+      grid-template-areas:"aside heading" "aside lead" "aside actions" "aside prose";
+      grid-template-rows:auto auto auto 1fr; column-gap:clamp(32px,5.4vw,73px); margin:clamp(32px,5vw,68px) 0 2.5rem }
+    .visual { grid-area:aside }
+    .jacket { grid-area:aside; display:block; box-shadow:0 15px 29px -11px #13294247,0 1px 3px #13294236 }
+    .jacket img { display:block; width:100%; height:auto }
+    header { grid-area:heading }
+    .meta { margin:0; font-size:.8rem; letter-spacing:.045em; color:var(--muted) }
+    h1,.lead { font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif; font-weight:600; color:#172f4a }
+    h1 { font-size:clamp(1.3rem,2.88vw,1.98rem); line-height:1.5; margin:.32rem 0 .2rem; letter-spacing:.01em }
+    h1 span { display:inline-block }
+    .sub { margin:0; color:#226760; font-weight:500; font-size:1.05rem; letter-spacing:.08em }
+    .lead { grid-area:lead; margin:1.35rem 0; font-size:1.04rem; line-height:1.85; text-wrap:balance }
+    .actions { grid-area:actions; padding-bottom:1.55rem; border-bottom:1px solid var(--rule); font-size:.92rem }
+    .open { display:inline-flex; align-items:center; justify-content:center; background:#19385a; color:white;
+      border-radius:4px; font-weight:600; padding:.5rem 1.25rem; gap:1.2rem; text-decoration:none }
+    .open:hover { color:white; background:#205374 }
+    .save { display:inline-block; padding:.4rem 0 }
+    .prose { grid-area:prose; padding-top:.2rem; line-break:strict; text-align:justify }
+    .prose p { margin:1rem 0 0; text-wrap:pretty }
+    .prose p:first-child { text-align:left; text-wrap:balance }
+    .lead span { display:block }
+    .prose a { white-space:nowrap; color:inherit; text-decoration-color:#70849a }
+    .in-book { margin-top:2.1rem }
+    .in-book h2 { margin:0 0 .35rem; font-size:.85rem; letter-spacing:.06em }
+    .in-book a { display:flex; align-items:baseline; gap:1.05em; padding:.58rem 0; border-bottom:1px solid var(--rule);
+      font-size:.85rem; line-height:1.65; text-decoration:none }
+    .in-book a:hover { text-decoration:underline }
+    .in-book span { color:var(--muted); font-variant-numeric:tabular-nums; font-size:.8rem; white-space:nowrap }
+    footer { border-top:1px solid var(--rule); padding-bottom:2.3rem }
+    @media (max-width:960px) {
+      article { grid-template-columns:31% minmax(0,1fr); column-gap:2rem }
+      h1 { font-size:clamp(1.3rem,3.04vw,1.75rem) }
+      .in-book a { gap:.65em; font-size:.8rem }
+    }
+    @media (max-width:740px) {
+      article { grid-template-areas:"aside heading" "lead lead" "actions actions" "prose prose" "pages pages";
+        grid-template-columns:28% minmax(0,1fr); gap:0 5%; margin:1.7rem 0 }
+      header { align-self:center }
+      .visual { display:contents }
+      .in-book { grid-area:pages; margin-top:1.8rem }
+      nav { gap:.65rem; padding:.9rem 0 }
+      .name { font-size:1.06rem }
+      .section,nav a { font-size:.75rem }
+      h1 { font-size:clamp(1.05rem,5.38vw,1.72rem); line-height:1.44; margin:.4rem 0 }
+      h1 span { display:block }
+      .sub { font-size:clamp(.7rem,3.45vw,1rem); letter-spacing:.01em }
+      .meta { font-size:.71rem; letter-spacing:0 }
+      .lead { font-size:1.08rem; margin:1.55rem 0 1rem }
+      .actions { gap:.35rem 1.1rem; font-size:.87rem; padding-bottom:1rem }
+      .open { padding:.55rem 1rem; gap:.6rem }
+      .prose { font-size:.95rem }
+      .prose a { white-space:normal }
+      footer { font-size:.79rem }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="サイト内の移動">
+    <a class="name" href="/" lang="en">Yusuke Hayashi</a>
+    <span class="section" lang="en">/　Books</span>
+    <a href="/blog/">記事一覧 →</a>
+  </nav>
+  <main>
+    <article aria-labelledby="book">
+      <div class="visual">
+        <a class="jacket" href="atg-feynman.pdf" aria-label="表紙から講義ノートのPDFを開く">
+          <img src="atg-feynman.png" width="1129" height="1596" alt="紺色の表紙に描かれた四点関数のファインマン図。水色の曲線が，マゼンタに光る二つの頂点に集まる。">
+        </a>
+        <section class="in-book" aria-labelledby="pages">
+          <h2 id="pages">気になる頁から読む</h2>
+          <a href="atg-feynman.pdf#page=12"><span>12頁</span>同じ図でランクが2と4になる理由</a>
+          <a href="atg-feynman.pdf#page=13"><span>13頁</span>特異値からエンタングルメントを読む</a>
+          <a href="atg-feynman.pdf#page=18"><span>18頁</span>凸包の半周長が現れる理由</a>
+          <a href="atg-feynman.pdf#page=22"><span>22頁</span>二誤差評価の仮定と結論</a>
+        </section>
+      </div>
+      <header>
+        <p class="meta">講義ノート　·　図解・演習版</p>
+        <h1 id="book"><span>算術的テンソル幾何</span><span>とファインマン図</span></h1>
+        <p class="sub">四点関数から二誤差評価へ</p>
+      </header>
+      <p class="lead" data-blurb>ファインマン図の線は，曲げても伸ばしても，計算の答えは変わりません。<span>では，その線に「長さ」を与えたら，何が見えてくるでしょうか。</span></p>
+      <div class="actions">
+        <a class="open" href="atg-feynman.pdf" type="application/pdf">PDFを読む <span aria-hidden="true">→</span></a>
+        <a class="save" href="atg-feynman.pdf" download="算術的テンソル幾何とファインマン図_講義ノート.pdf">ダウンロード（5.1 MB）</a>
+      </div>
+      <div class="prose">
+        <p data-blurb>OpenAIが発表した話題の「<a href="https://raw.githubusercontent.com/openai/math/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf" aria-label="算術的テンソル幾何の原論文（英語PDF）">算術的テンソル幾何</a>」。この新しい数学に，ファインマン図と量子エンタングルメントを手がかりに迫る，全28頁の図解講義ノートです。</p>
+        <p data-blurb>主役は，二つの頂点を一本の線で結んだ四点関数のファインマン図です。四本の外脚を左右に分けて行列を作ると，ランクは2。ところが，同じ図を上下に分けると4になる例があります。</p>
+        <p data-blurb>図の係数から補助的な量子状態を作り，二つの分け方を比べましょう。内線の重みをわずかに変え，ランクが2から4に跳んでも，エンタングルメントエントロピーは連続的に変わります。</p>
+        <p data-blurb>今度は，四本の外脚の先を補助平面上に置きます。離れた二点で同じ1ビットを共有する費用は，二点間の距離。三角形の三つの頂点ならどうでしょう。答えは，周の長さの半分です。</p>
+        <p data-blurb>近似を許せば，この費用はどこまで下がるのか。実数として小さい誤差と，2の大きな冪で割り切れる誤差。二つの誤差を同時に許しても，ある条件のもとでは削れない長さが残ります。一枚の図から数論へ。その理由をたどります。</p>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <time datetime="2026-12-16">2026年12月16日公開</time>
+    <a href="https://github.com/hayashiyus/hayashiyus.github.io/tree/main/books">GitHubで見る</a>
+  </footer>
+</body>
+</html>

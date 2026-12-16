@@ -2,6 +2,7 @@
 
 Reviewed static research blog, published with GitHub Pages from `main` at `/`.
 
+- [Books / 講義ノート](https://hayashiyus.github.io/books/) · [算術的テンソル幾何とファインマン図（PDF）](https://hayashiyus.github.io/books/atg-feynman.pdf)
 - [All articles / 記事一覧](https://hayashiyus.github.io/blog/)
 - [The answer was already in hand — English](https://hayashiyus.github.io/blog/hugging-face-incident/en/) · [日本語版](https://hayashiyus.github.io/blog/hugging-face-incident/ja/)
 - [Dialogue rewrites the reward — English](https://hayashiyus.github.io/blog/dialogue-rewrites-the-reward/en/) · [日本語版](https://hayashiyus.github.io/blog/dialogue-rewrites-the-reward/ja/)
