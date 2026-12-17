@@ -51,6 +51,11 @@
       border-radius:4px; font-weight:600; padding:.5rem 1.25rem; gap:1.2rem; text-decoration:none }
     .open:hover { color:white; background:#205374 }
     .save { display:inline-block; padding:.4rem 0 }
+    .supplement { flex-basis:100%; font-size:.93em; line-height:1.75; margin-top:.55rem;
+      padding-top:.95rem; border-top:1px solid var(--rule) }
+    .supplement a { color:#226760; font-weight:600 }
+    .supplement small { font-size:.9em; color:var(--muted); white-space:nowrap }
+    .supplement p { margin:.35rem 0 0; text-wrap:pretty }
     .prose { grid-area:prose; padding-top:.2rem; line-break:strict; text-align:justify }
     .prose p { margin:1rem 0 0; text-wrap:pretty }
     .prose p:first-child { text-align:left; text-wrap:balance }
@@ -119,6 +124,10 @@
       <div class="actions">
         <a class="open" href="atg-feynman.pdf" type="application/pdf">PDFを読む <span aria-hidden="true">→</span></a>
         <a class="save" href="atg-feynman.pdf" download="算術的テンソル幾何とファインマン図_講義ノート.pdf">ダウンロード（5.1 MB）</a>
+        <aside class="supplement" id="correlations" aria-label="補足ノート">
+          <a href="atg-correlations.pdf" type="application/pdf">補足　相関の積と比で測る五本の線</a> <small>（PDF・全2頁）</small>
+          <p>外側の四点だけを測って，見えない内線の長さがわかるでしょうか。交換図と同じ形の木にスピンを置き，相関の積で全長が，比で内線の長さがわかる理由をたどります。</p>
+        </aside>
       </div>
       <div class="prose">
         <p data-blurb>OpenAIが発表した話題の「<a href="https://raw.githubusercontent.com/openai/math/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf" aria-label="算術的テンソル幾何の原論文（英語PDF）">算術的テンソル幾何</a>」。この新しい数学に，ファインマン図と量子エンタングルメントを手がかりに迫る，全28頁の図解講義ノートです。</p>
